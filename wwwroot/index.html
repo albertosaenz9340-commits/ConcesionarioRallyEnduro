@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concesionario Rally & Enduro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PANTALLA AUTH -->
+    <section id="pantallaAuth">
+        <div class="contenedor-auth">
+            <div class="logo-auth">
+                <h1>🏁 Rally & Enduro Motors</h1>
+                <p>Concesionario de autos rally y motos enduro</p>
+            </div>
+
+            <div id="formLogin" class="form-auth">
+                <h2>Iniciar Sesión</h2>
+                <div class="form-grupo">
+                    <input type="text"     id="loginUsuario"  placeholder="Usuario (tu cédula)">
+                    <input type="password" id="loginPassword" placeholder="Contraseña">
+                    <button onclick="iniciarSesion()">Entrar</button>
+                </div>
+                <div class="links-auth">
+                    <a href="#" onclick="mostrarFormulario('registro')">Crear cuenta</a>
+                    <a href="#" onclick="mostrarFormulario('recuperar')">Recuperar contraseña</a>
+                </div>
+            </div>
+
+            <div id="formRegistro" class="form-auth" style="display:none;">
+                <h2>Crear Cuenta</h2>
+                <div class="form-grupo">
+                    <input type="text"     id="registroNombre"       placeholder="Nombre Completo">
+                    <input type="text"     id="registroCedula"        placeholder="Cédula (será tu usuario)">
+                    <input type="password" id="registroPassword"      placeholder="Contraseña (mín. 6 caracteres)">
+                    <input type="text"     id="registroCedulaRepetir" placeholder="Repetir Cédula">
+                    <button onclick="registrarUsuario()">Registrarse</button>
+                </div>
+                <div class="links-auth">
+                    <a href="#" onclick="mostrarFormulario('login')">¿Ya tienes cuenta? Inicia sesión</a>
+                </div>
+            </div>
+
+            <div id="formRecuperar" class="form-auth" style="display:none;">
+                <h2>Recuperar Contraseña</h2>
+                <div class="form-grupo">
+                    <input type="text"     id="recuperarCedula"   placeholder="Ingresa tu Cédula">
+                    <input type="password" id="recuperarPassword" placeholder="Nueva Contraseña (mín. 6 caracteres)">
+                    <button onclick="recuperarPassword()">Actualizar Contraseña</button>
+                </div>
+                <div class="links-auth">
+                    <a href="#" onclick="mostrarFormulario('login')">Volver al Login</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <section id="pantallaPrincipal" style="display:none;">
+
+        <header>
+            <div class="contenedor-header">
+                <h1>🏁 Concesionario Rally & Enduro</h1>
+                <div id="infoUsuario" class="usuario-nav" style="display:none;">
+                    <span id="nombreUsuarioNav"></span>
+                    <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Cerrar sesión</button>
+                    <div class="perfil-menu-wrapper">
+                        <button class="btn-perfil" id="btnMenuPerfil">⋯</button>
+                        <div id="menuPerfil" class="perfil-dropdown" style="display:none;">
+                            <a href="#" onclick="abrirModalPerfil()">✏️ Modificar perfil</a>
+                            <a href="#" onclick="abrirModalCambiarPassword()">🔑 Cambiar contraseña</a>
+                            <a href="#" onclick="confirmarEliminarCuenta()" class="opcion-peligro">🗑️ Eliminar perfil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#" id="btnInicio">Inicio</a></li>
+                <li><a href="#" id="btnProductos">Vehículos</a></li>
+                <li><a href="#" id="btnOfertas">Ofertas</a></li>
+                <!-- CORRECCIÓN: enlace al historial de compras agregado -->
+                <li><a href="#" id="btnHistorial">Mis Compras</a></li>
+                <li><a href="#" id="btnContacto">Contacto</a></li>
+                <li><a href="#" id="btnCarrito">🛒 Carrito <span id="contadorCarrito">0</span></a></li>
+            </ul>
+        </nav>
+
+        <main id="contenidoPrincipal"></main>
+
+    </section>
+
+    <!-- MODAL CARRITO -->
+    <div id="modalCarrito" class="modal">
+        <div class="modal-contenido">
+            <button class="cerrar" id="btnCerrarCarrito">✕</button>
+            <h2>🛒 Carrito</h2>
+            <div id="itemsCarrito"></div>
+            <h3 id="totalCarrito">Total: $0</h3>
+            <button id="finalizarCompra" class="btn-finalizar">Finalizar compra</button>
+        </div>
+    </div>
+
+    <!-- MODAL MODIFICAR PERFIL -->
+    <div id="modalPerfil" class="modal">
+        <div class="modal-contenido">
+            <button class="cerrar" id="btnCerrarPerfil">✕</button>
+            <h2>✏️ Modificar Perfil</h2>
+            <p class="modal-subtitulo">Solo puedes editar tu descripción personal.</p>
+            <div class="form-grupo">
+                <label>Nombre</label>
+                <input type="text" id="perfilNombre" disabled>
+                <label>Cédula</label>
+                <input type="text" id="perfilCedula" disabled>
+                <label>Descripción</label>
+                <textarea id="perfilDescripcion" placeholder="Escribe algo sobre ti..." rows="4"></textarea>
+                <button onclick="guardarPerfil()">Guardar cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CAMBIAR CONTRASEÑA -->
+    <div id="modalCambiarPassword" class="modal">
+        <div class="modal-contenido">
+            <button class="cerrar" id="btnCerrarPassword">✕</button>
+            <h2>🔑 Cambiar Contraseña</h2>
+            <p class="modal-subtitulo">Ingresa tu cédula para autenticarte.</p>
+            <div class="form-grupo">
+                <input type="text"     id="cpCedula"          placeholder="Tu cédula">
+                <input type="password" id="cpPasswordNueva"   placeholder="Nueva contraseña (mín. 6 caracteres)">
+                <input type="password" id="cpPasswordRepetir" placeholder="Repetir nueva contraseña">
+                <button onclick="cambiarPassword()">Actualizar contraseña</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

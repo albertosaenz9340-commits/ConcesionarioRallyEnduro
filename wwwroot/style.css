@@ -1,0 +1,563 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #111111, #2c3e50);
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+/* =========================================
+   AUTH
+========================================= */
+
+#pantallaAuth {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.contenedor-auth {
+    background: #1e1e1e;
+    padding: 40px;
+    border-radius: 15px;
+    width: 370px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.logo-auth {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo-auth h1 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.logo-auth p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.form-auth h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #f1c40f;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-grupo label {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: -6px;
+}
+
+.form-grupo input,
+.form-grupo textarea {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #2c2c2c;
+    color: white;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+.form-grupo input::placeholder,
+.form-grupo textarea::placeholder {
+    color: #888;
+}
+
+.form-grupo input:disabled {
+    background: #1a1a1a;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.form-grupo button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    background: #f1c40f;
+    color: #111;
+    transition: opacity 0.2s;
+}
+
+.form-grupo button:hover {
+    opacity: 0.85;
+}
+
+.form-grupo button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.links-auth {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+    gap: 8px;
+    text-align: center;
+}
+
+.links-auth a {
+    color: #f1c40f;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.links-auth a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    background: #000;
+    padding: 15px 25px;
+}
+
+.contenedor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.contenedor-header h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.usuario-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#nombreUsuarioNav {
+    color: #f1c40f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-cerrar-sesion {
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: opacity 0.2s;
+}
+
+.btn-cerrar-sesion:hover {
+    opacity: 0.85;
+}
+
+/* =========================================
+   BOTÓN 3 PUNTOS Y MENÚ DESPLEGABLE
+========================================= */
+
+.perfil-menu-wrapper {
+    position: relative;
+}
+
+.btn-perfil {
+    background: #2c2c2c;
+    color: #f1c40f;
+    border: 1px solid #444;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    letter-spacing: 1px;
+}
+
+.btn-perfil:hover {
+    background: #3a3a3a;
+}
+
+.perfil-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: #1a1a1a;
+    border: 1px solid #f1c40f33;
+    border-radius: 10px;
+    min-width: 200px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+    z-index: 500;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s, color 0.2s;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.perfil-dropdown a:last-child {
+    border-bottom: none;
+}
+
+.perfil-dropdown a:hover {
+    background: #2a2a2a;
+    color: #f1c40f;
+}
+
+.perfil-dropdown a.opcion-peligro {
+    color: #e74c3c;
+}
+
+.perfil-dropdown a.opcion-peligro:hover {
+    background: #2c1010;
+    color: #ff6b6b;
+}
+
+/* =========================================
+   NAV
+========================================= */
+
+nav {
+    background: #111;
+    padding: 12px;
+    border-bottom: 2px solid #f1c40f;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: #f1c40f;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
+#contenidoPrincipal {
+    min-height: 60vh;
+    padding-bottom: 40px;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin: 30px 0 10px;
+    font-size: 24px;
+    color: #f1c40f;
+}
+
+/* =========================================
+   GRID DE PRODUCTOS
+========================================= */
+
+.productos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px 30px;
+}
+
+.producto-card {
+    background: #1e1e1e;
+    width: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.producto-card:hover {
+    transform: scale(1.05);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.producto-card h3 {
+    font-size: 14px;
+    margin: 10px 8px 4px;
+}
+
+.producto-card button {
+    margin: 10px auto 15px;
+    padding: 9px 16px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: opacity 0.2s;
+}
+
+.producto-card button:hover {
+    opacity: 0.85;
+}
+
+.badge-descuento {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.categoria-tipo {
+    color: #aaa;
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+.precio {
+    color: #f1c40f;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 6px 0;
+}
+
+/* =========================================
+   ITEMS DEL CARRITO
+========================================= */
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    border-bottom: 1px solid #333;
+    text-align: left;
+}
+
+.item-carrito h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.item-carrito p {
+    margin: 0;
+    color: #f1c40f;
+    font-size: 13px;
+}
+
+.btn-eliminar {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 4px;
+}
+
+/* =========================================
+   MODALES
+========================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.modal-contenido {
+    background: #1e1e1e;
+    width: 440px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: 7% auto;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-contenido h2 {
+    margin-top: 0;
+    color: #f1c40f;
+}
+
+.modal-subtitulo {
+    color: #aaa;
+    font-size: 13px;
+    margin: -10px 0 15px;
+}
+
+.cerrar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #aaa;
+    background: #2c2c2c;
+    border: 1px solid #444;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+    line-height: 1;
+    padding: 0;
+}
+
+.cerrar:hover {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+#totalCarrito {
+    margin: 15px 0 10px;
+    color: #f1c40f;
+}
+
+.btn-finalizar {
+    background: #e67e22;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 5px;
+    transition: opacity 0.2s;
+}
+
+.btn-finalizar:hover {
+    opacity: 0.85;
+}
+
+/* =========================================
+   TOAST — CORRECCIÓN: estilos para notificaciones
+   no bloqueantes que reemplazan los alert()
+========================================= */
+
+#toastContenedor {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .contenedor-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .usuario-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .contenedor-auth {
+        width: 90%;
+        padding: 25px;
+    }
+
+    .modal-contenido {
+        width: 90%;
+        margin: 10% auto;
+    }
+
+    .productos-grid {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .producto-card {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .perfil-dropdown {
+        right: auto;
+        left: 0;
+    }
+
+    #toastContenedor {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+    }
+}
